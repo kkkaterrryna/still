@@ -1,12 +1,31 @@
-import { StrictMode, useEffect } from "react";
+import { lazy, StrictMode, Suspense, useEffect, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation } from "react-router";
+import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation, useParams } from "react-router";
 import "./index.css";
-import { OverlayProvider, ScrollReset } from "./engine";
+import { OverlayProvider, ScrollReset, useLayout, type Room } from "./engine";
 import { Overlays } from "./components/Overlays";
-import { Home, Rooms, RoomDetails } from "./pages/Generated";
-import About from "./pages/About";
-import Booking from "./pages/Booking";
+
+/* Two layouts, loaded on demand: the 1:1 Figma frames on desktop (≥1024px) and a mobile/tablet layout below. */
+const Home = lazy(() => import("./pages/Generated").then((m) => ({ default: m.Home })));
+const Rooms = lazy(() => import("./pages/Generated").then((m) => ({ default: m.Rooms })));
+const RoomDetails = lazy(() => import("./pages/Generated").then((m) => ({ default: m.RoomDetails })));
+const About = lazy(() => import("./pages/About"));
+const Booking = lazy(() => import("./pages/Booking"));
+const MHome = lazy(() => import("./mobile/MHome"));
+const MRooms = lazy(() => import("./mobile/MRooms"));
+const MRoom = lazy(() => import("./mobile/MRoom"));
+const MAbout = lazy(() => import("./mobile/MAbout"));
+const MBooking = lazy(() => import("./mobile/MBooking"));
+
+function Pick({ d: D, m: M }: { d: ComponentType; m: ComponentType }) {
+  const { mobile } = useLayout();
+  return mobile ? <M /> : <D />;
+}
+function MRoomRoute() {
+  const { room } = useParams();
+  const r: Room = room === "panorama" || room === "signature" ? room : "fjord";
+  return <MRoom room={r} />;
+}
 
 const TITLES: [RegExp, string][] = [
   [/^\/rooms\/panorama/, "Panorama Suite"], [/^\/rooms\/signature/, "Signature Suite"], [/^\/rooms\/fjord/, "Fjord Room"],
@@ -22,7 +41,7 @@ function Shell() {
   return (
     <OverlayProvider>
       <ScrollReset />
-      <main><Outlet /></main>
+      <main><Suspense fallback={<div className="min-h-screen bg-[#f7f7f4]" />}><Outlet /></Suspense></main>
       <Overlays />
     </OverlayProvider>
   );
@@ -32,12 +51,12 @@ const router = createBrowserRouter(
   [{
     element: <Shell />,
     children: [
-      { path: "/", element: <Home /> },
-      { path: "/rooms", element: <Rooms /> },
-      { path: "/rooms/:room", element: <RoomDetails /> },
-      { path: "/about", element: <About /> },
-      { path: "/booking", element: <Booking /> },
-      { path: "/booking/:room", element: <Booking /> },
+      { path: "/", element: <Pick d={Home} m={MHome} /> },
+      { path: "/rooms", element: <Pick d={Rooms} m={MRooms} /> },
+      { path: "/rooms/:room", element: <Pick d={RoomDetails} m={MRoomRoute} /> },
+      { path: "/about", element: <Pick d={About} m={MAbout} /> },
+      { path: "/booking", element: <Pick d={Booking} m={MBooking} /> },
+      { path: "/booking/:room", element: <Pick d={Booking} m={MBooking} /> },
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   }],

@@ -86,13 +86,15 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
 }
 
 /* ---------- scale: the 1440 frame fills the viewport width ---------- */
-/* Below 1440px the 1440px design scales down to fit. On wider screens it is never enlarged: it stays
-   at its designed size, sits in the centre, and the full-width bands / hero / footer reach the screen edges. */
-export const KMAX = 1;
+/* Desktop (≥1024px): the 1440px design scales down below 1440, stays at its designed size up to 2400px
+   (centred, full-width bands / hero / footer reach the screen edges) and grows gently on 4K. */
+export const MOBILE_MAX = 1199;
 const measure = () => {
   const w = typeof window === "undefined" ? 1440 : document.documentElement.clientWidth || window.innerWidth;
-  const k = Math.min(w / 1440, KMAX);
-  return { k, g: Math.max(0, (w / k - 1440) / 2) };
+  const vh = typeof window === "undefined" ? 900 : window.innerHeight;
+  // < 1440: scale down · 1440–2400: design size, centred · > 2400 (4K): grow gently so it doesn't look lost
+  const k = w < 1440 ? w / 1440 : w <= 2400 ? 1 : w / 2400;
+  return { k, g: Math.max(0, (w / k - 1440) / 2), vh, w, mobile: w <= MOBILE_MAX };
 };
 export function useLayout() {
   const [s, setS] = useState(measure);

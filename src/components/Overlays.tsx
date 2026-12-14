@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { A } from "../asset";
-import { useOverlay, useScale } from "../engine";
+import { useLayout, useOverlay } from "../engine";
 
 const logo = A("c4153a873e9529e5.svg");
 const close = A("8caa17e35b8d120a.svg");
@@ -127,10 +127,57 @@ function GetInTouch({ onHome, onClose }: { onHome: () => void; onClose: () => vo
   );
 }
 
+
+/* phones & tablets: the same two overlays as a bottom-up sheet with readable type */
+function MSheet({ kind, onHome, onClose }: { kind: "contact" | "confirm"; onHome: () => void; onClose: () => void }) {
+  const row = (icon: string, small: string, big: string, sub: string | null, href: string, ext?: boolean) => (
+    <a href={href} target={ext ? "_blank" : undefined} rel="noreferrer" className="flex items-center justify-between gap-4 py-4 border-b border-[#cbd0cb] active:opacity-60">
+      <span className="flex items-start gap-3">
+        <img src={icon} alt="" className="size-[22px] mt-0.5" />
+        <span><span className="block font-dm text-[12px] tracking-[0.04em] text-[#53615d]">{small}</span>
+          <span className="block mt-1 font-dm font-medium text-[17px] text-[#1d2524]">{big}</span>
+          {sub && <span className="block mt-0.5 font-dm text-[15px] text-[#53615d]">{sub}</span>}</span>
+      </span>
+      <img src={out} alt="" className="size-[14px] -rotate-45 -scale-y-100" />
+    </a>
+  );
+  return (
+    <div className="bg-[#f7f7f4] w-full max-w-[520px] max-h-[92svh] overflow-y-auto px-6 pt-5 pb-7 rise">
+      <div className="flex items-center justify-between">
+        <a href="#" aria-label="STILL. home" onClick={(e) => { e.preventDefault(); onHome(); }} className="block h-[40px] w-[80px]"><img src={logo} alt="STILL." className="h-full" /></a>
+        <button type="button" aria-label="Close" onClick={onClose} className="size-10 -mr-2 grid place-items-center"><img src={close} alt="" className="size-[22px]" /></button>
+      </div>
+      <div className="mt-4 h-px bg-[#cbd0cb]" />
+      {kind === "contact" ? (
+        <>
+          <div className="mt-5 flex justify-between font-dm text-[12px] tracking-[0.04em] text-[#53615d]"><span>GET IN TOUCH</span><span>HERE TO HELP</span></div>
+          <p className="mt-4 font-manrope text-[32px] leading-[1.15] tracking-[-0.02em] text-[#1d2524]">Let’s talk about your stay.</p>
+          <p className="mt-4 font-dm text-[16px] leading-[1.5] text-[#53615d]">Whether you're planning your visit, have a special request or simply want to know a little more about STILL., we'd love to hear from you.</p>
+          <div className="mt-6 border-t border-[#cbd0cb]">
+            {row(mail, "GENERAL ENQUIRIES & RESERVATIONS", "hello@still.example", null, "mailto:hello@still.example?subject=Reservation%20enquiry")}
+            {row(pin, "FIND US", "Aurland, Norway", "Western Norway", "https://www.google.com/maps?q=60.90576,7.18698", true)}
+          </div>
+        </>
+      ) : (
+        <div className="py-8 flex flex-col items-center text-center">
+          <img src={check} alt="" className="size-[62px]" />
+          <p className="mt-5 font-dm text-[12px] tracking-[0.04em] text-[#53615d]">RESERVATION CONFIRMED</p>
+          <p className="mt-4 font-manrope text-[32px] leading-[1.15] tracking-[-0.02em] text-[#1d2524]">See you by the fjord.</p>
+          <p className="mt-4 max-w-[320px] font-dm text-[16px] leading-[1.5] text-[#53615d]">Your reservation is confirmed. A little time away from the everyday is now yours. We look forward to welcoming you to STILL.</p>
+          <button type="button" onClick={onHome} className="mt-7 inline-flex items-center gap-3 font-dm text-[15px] tracking-[0.03em] text-[#53615d]">
+            <img src={back} alt="" className="w-[21px] rotate-180" /> BACK TO HOME
+          </button>
+        </div>
+      )}
+      <div className="mt-6 pt-4 border-t border-[#cbd0cb] flex justify-between font-dm text-[12px] tracking-[0.04em] text-[#53615d]"><span>AURLAND, NORWAY</span><span>A QUIETER WAY TO STAY.</span></div>
+    </div>
+  );
+}
+
 export function Overlays() {
   const { overlay, close } = useOverlay();
   const navigate = useNavigate();
-  const k = useScale();
+  const { k, mobile } = useLayout();
   if (!overlay) return null;
   // overlay is drawn at the same scale as the page, but never larger than ~92% of the viewport
   const ko = Math.min(k, (window.innerHeight * 0.92) / 520, (window.innerWidth * 0.94) / 640);
@@ -138,9 +185,11 @@ export function Overlays() {
   return (
     <div className="overlay-backdrop" onMouseDown={(e) => e.target === e.currentTarget && close()} role="dialog" aria-modal="true"
       aria-label={overlay === "contact" ? "Get in touch" : "Reservation confirmed"}>
-      <div className="overlay-card" style={{ ["--ko" as string]: ko }}>
-        {overlay === "contact" ? <GetInTouch onHome={home} onClose={close} /> : <Confirmation onHome={home} onClose={close} />}
-      </div>
+      {mobile ? <MSheet kind={overlay} onHome={home} onClose={close} /> : (
+        <div className="overlay-card" style={{ ["--ko" as string]: ko }}>
+          {overlay === "contact" ? <GetInTouch onHome={home} onClose={close} /> : <Confirmation onHome={home} onClose={close} />}
+        </div>
+      )}
     </div>
   );
 }

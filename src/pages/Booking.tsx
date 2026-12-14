@@ -8,19 +8,19 @@ import { Artboard, ROOMS, roomPath, scrollToDesignY, useOverlay, useScale, type 
 /* Booking — Figma frames 92:392 / 162:1454 / 162:1623 (1440 × 2770).
    The three frames only differ by the selected room (Component 6/7), so one page with state. */
 
-const ROOM: Record<Room, { name: string; meta: string; price: number; w: number }> = {
+export const ROOM: Record<Room, { name: string; meta: string; price: number; w: number }> = {
   fjord: { name: "Fjord Room", meta: "28 m² · 2 guests", price: 2490, w: 160 },
   panorama: { name: "Panorama Suite", meta: "42 m² · 2 guests", price: 3690, w: 222 },
   signature: { name: "Signature Suite", meta: "58 m² · 2 guests", price: 4990, w: 222 },
 };
-const nok = (n: number) => `NOK ${n.toLocaleString("en-US")}`;
+export const nok = (n: number) => `NOK ${n.toLocaleString("en-US")}`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-const fmtLong = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-const fmtField = (d: Date) => `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
-const nightsBetween = (a: Date, b: Date) => Math.round((day(b).getTime() - day(a).getTime()) / 86400000);
-const GUESTS = ["1 adult", "2 adults", "1 adult, 1 child"];
+export const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+export const fmtLong = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+export const fmtField = (d: Date) => `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
+export const nightsBetween = (a: Date, b: Date) => Math.round((day(b).getTime() - day(a).getTime()) / 86400000);
+export const GUESTS = ["1 adult", "2 adults", "1 adult, 1 child"];
 
 const icCal = A("1368f68fce5b10e5.svg");
 const icChev = A("d6fa7f8ca3b3ce9d.svg");
@@ -29,7 +29,7 @@ const icUnsel = A("fabeec2fe39b6564.svg");
 const icCheck = A("13bd33baf9579207.svg");
 
 /* ---------- calendar popover (styled after the Calendar component in the file) ---------- */
-function Calendar({ value, min, onPick, onClose }: { value: Date | null; min: Date; onPick: (d: Date) => void; onClose: () => void }) {
+export function Calendar({ value, min, onPick, onClose, className = "absolute z-20 top-[66px] left-0 w-[338px]" }: { value: Date | null; min: Date; onPick: (d: Date) => void; onClose: () => void; className?: string }) {
   const start = value ?? min;
   const [ym, setYm] = useState({ y: start.getFullYear(), m: start.getMonth() });
   const ref = useRef<HTMLDivElement>(null);
@@ -47,7 +47,7 @@ function Calendar({ value, min, onPick, onClose }: { value: Date | null; min: Da
   const shift = (n: number) => setYm(({ y, m }) => { const d = new Date(y, m + n, 1); return { y: d.getFullYear(), m: d.getMonth() }; });
   const canPrev = new Date(ym.y, ym.m, 1) > new Date(min.getFullYear(), min.getMonth(), 1);
   return (
-    <div ref={ref} className="absolute z-20 top-[66px] left-0 w-[338px] bg-[#f7f7f4] border border-[#53615d] p-[18px] shadow-[0_18px_40px_rgba(29,37,36,0.12)] fade-in" role="dialog" aria-label="Choose a date">
+    <div ref={ref} className={`${className} bg-[#f7f7f4] border border-[#53615d] p-[18px] shadow-[0_18px_40px_rgba(29,37,36,0.12)] fade-in`} role="dialog" aria-label="Choose a date">
       <div className="flex items-center justify-between mb-[14px]">
         <button type="button" aria-label="Previous month" disabled={!canPrev} onClick={() => shift(-1)} className="size-[32px] grid place-items-center text-[#53615d] text-[20px] disabled:opacity-30 hover:bg-[#e7e9e5] transition-colors">‹</button>
         <p className="font-dm text-[18px] text-[#1d2524]">{MONTHS_LONG[ym.m]} {ym.y}</p>
@@ -72,7 +72,7 @@ function Calendar({ value, min, onPick, onClose }: { value: Date | null; min: Da
 }
 
 /* ---------- Component 6/7: room choice + price ---------- */
-function RoomSelector({ room, setRoom, nights }: { room: Room; setRoom: (r: Room) => void; nights: number }) {
+export function RoomSelector({ room, setRoom, nights }: { room: Room; setRoom: (r: Room) => void; nights: number }) {
   const navigate = useNavigate();
   const r = ROOM[room];
   const total = r.price * nights;
@@ -132,13 +132,13 @@ function Field({ x, y, label, value, onChange, type = "text", bad, auto }: { x: 
   );
 }
 
-export default function Booking() {
+/* booking state shared by the desktop frame and the mobile layout */
+export function useBooking(onInvalid: () => void) {
   const { room: param } = useParams();
   const initial: Room = param === "panorama" || param === "signature" ? param : "fjord";
   const [room, setRoomState] = useState<Room>(initial);
   const navigate = useNavigate();
   const { open } = useOverlay();
-  const k = useScale();
   useEffect(() => setRoomState(initial), [initial]);
   const setRoom = (r: Room) => { setRoomState(r); navigate(r === "fjord" ? "/booking" : `/booking/${r}`, { replace: true }); };
 
@@ -161,12 +161,25 @@ export default function Booking() {
     email: !/^\S+@\S+\.\S+$/.test(f.email), phone: f.phone.replace(/\D/g, "").length < 6,
   };
   const ok = agree && !Object.values(missing).some(Boolean);
-
   const confirm = () => {
     if (!agree) return;
-    if (!ok) { setTried(true); scrollToDesignY(1534, k); return; }
+    if (!ok) { setTried(true); onInvalid(); return; }
     open("confirm");
   };
+  const pickDate = (which: "in" | "out", d: Date) => {
+    if (which === "in") { setIn(d); if (!outD || nightsBetween(d, outD) < 1) { setOut(null); setCal("out"); return; } }
+    else setOut(d);
+    setCal(null);
+  };
+  const minFor = (which: "in" | "out") => (which === "out" ? new Date(day(inD ?? today).getTime() + 86400000) : today);
+  return { room, setRoom, today, inD, outD, guests, setGuests, cal, setCal, gOpen, setGOpen, shownIn, shownOut, nights,
+    f, setF, agree, setAgree, tried, missing, ok, confirm, pickDate, minFor, open };
+}
+
+export default function Booking() {
+  const k = useScale();
+  const { room, setRoom, inD, outD, guests, setGuests, cal, setCal, gOpen, setGOpen, shownIn, shownOut, nights,
+    f, setF, agree, setAgree, tried, missing, ok, confirm, pickDate, minFor, open } = useBooking(() => scrollToDesignY(1534, k));
 
   const dateBox = (which: "in" | "out", x: number) => {
     const v = which === "in" ? inD : outD;
@@ -180,12 +193,7 @@ export default function Booking() {
           </div>
         </button>
         {cal === which && (
-          <Calendar value={v} min={which === "out" ? new Date(day(inD ?? today).getTime() + 86400000) : today} onClose={() => setCal(null)}
-            onPick={(d) => {
-              if (which === "in") { setIn(d); if (!outD || nightsBetween(d, outD) < 1) { setOut(null); setCal("out"); return; } }
-              else setOut(d);
-              setCal(null);
-            }} />
+          <Calendar value={v} min={minFor(which)} onClose={() => setCal(null)} onPick={(d) => pickDate(which, d)} />
         )}
       </div>
     );

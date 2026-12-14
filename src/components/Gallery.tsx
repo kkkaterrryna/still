@@ -16,7 +16,7 @@ const BOX = {
   full: "absolute h-[861px] left-[-2px] mask-position-[2px_0px] top-0 w-[602px]",
 };
 
-const DATA: Record<Room, RoomData> = {
+export const DATA: Record<Room, RoomData> = {
   fjord: {
     imgs: [{ src: A("aa13f5c1f84efc54.jpg") }, { src: A("cf2f95433cd15d52.jpg") }, { src: A("cbc7594172a232d5.jpg") }, { src: A("963be1c8e0e19d02.jpg") }],
     captions: ["01 / 04 — THE BEDROOM", "02 / 04 — THE BATHROOM", "03 / 04 — THE DETAILS", "04 / 04 — THE VIEW"],

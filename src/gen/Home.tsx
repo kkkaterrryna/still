@@ -127,17 +127,62 @@ const imgLogo2 = A("ad4c6ed63912669d.svg");
 
 
 
-export function HomeGen() {
+/* heroH: height of the first screen in design px (1024 in the mockup, shorter on laptops so it fits the window) */
+export function HomeGen({ heroH = 1024 }: { heroH?: number }) {
+  const hs = Math.min(1, (heroH - 210) / 620);
+  const hc = Math.max(484 + (heroH - 1024) / 2, 110 + 310 * hs);
   return (
     <div className="bg-[#f7f7f4] relative size-full" data-node-id="70:1275" data-name="Home">
-      <div className="absolute bg-[#e7e9e5] h-[1284px] left-0 top-[1833px] w-[1440px] bleed" data-node-id="70:1276" />
-      <div className="absolute contents left-[-82px] top-0" data-node-id="70:1277" data-name="BG">
-        <div className="absolute h-[1024px] left-[-82px] top-0 w-[2016px] hero-bleed" data-node-id="70:1278" data-name="Тихий фьорд и светлый домик 1">
+      <div className="absolute inset-x-0 top-0" style={{ height: heroH, ["--hero-h" as string]: `${heroH}px` }}>
+<div className="absolute contents left-[-82px] top-0" data-node-id="70:1277" data-name="BG">
+        <div className="absolute h-[var(--hero-h)] left-[-82px] top-0 w-[2016px] hero-bleed" data-node-id="70:1278" data-name="Тихий фьорд и светлый домик 1">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img1} />
         </div>
-        <div className="absolute bg-gradient-to-b from-[#00000080] from-[9.135%] h-[1024px] left-0 to-[#00000080] to-[83%] top-0 via-[#6d6d6d05] via-[51.916%] w-[1440px] bleed" data-node-id="70:1279" />
+        <div className="absolute bg-gradient-to-b from-[#00000080] from-[9.135%] h-[var(--hero-h)] left-0 to-[#00000080] to-[83%] top-0 via-[#6d6d6d05] via-[51.916%] w-[1440px] bleed" data-node-id="70:1279" />
       </div>
-      <div className="absolute contents left-[80px] top-[38px]" data-node-id="70:1280" data-name="Navbar">
+      </div>
+      <div className="absolute left-0 top-0 w-[1440px] h-[1024px] pointer-events-none [&>*]:pointer-events-auto" style={{ transformOrigin: "720px 484px", transform: `translateY(${hc - 484}px) scale(${hs})` }}>
+<a className="absolute contents cursor-pointer left-[950px] top-[752px]" data-node-id="70:1288" data-name="CTA">
+        <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1065.5px] text-[#f7f7f4] text-[30px] text-center top-[752px] uppercase whitespace-nowrap" data-node-id="70:1289" style={{ fontVariationSettings: '"opsz" 14' }}>
+          discover still.
+        </p>
+        <div className="absolute flex h-[21px] items-center justify-center left-[1198px] top-[760px] w-[18px]" data-node-id="70:1290">
+          <div className="flex-none rotate-[-49.4deg]">
+            <div className="h-0 relative w-[27.659px]">
+              <div className="absolute inset-[-7.36px_-3.62%]">
+                <img alt="" className="block max-w-none size-full" src={imgArrow4} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="absolute h-0 left-[952px] top-[794px] w-[228px]" data-node-id="70:1291">
+          <div className="absolute inset-[-1.5px_0_0_0]">
+            <img alt="" className="block max-w-none size-full" src={imgLine1} />
+          </div>
+        </div>
+      </a>
+<div className="absolute contents left-[223px] top-[174px]" data-node-id="70:1292" data-name="Frame">
+        <div className="absolute h-[620px] left-[223px] top-[174px] w-[480px]" data-node-id="70:1293" data-name="Subtract">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgSubtract} />
+        </div>
+        <p className="[word-break:break-word] absolute font-manrope font-bold leading-[0] left-[240px] text-[0px] text-black top-[228px] whitespace-nowrap" data-node-id="70:1296">
+          <span className="font-manrope font-normal leading-[normal] text-[36px]">{`Room for `}</span>
+          <span className="leading-[normal] text-[39px]">stillness.</span>
+        </p>
+      </div>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[949px] text-[22px] text-white top-[646px] w-[416px]" data-node-id="70:1297" style={{ fontVariationSettings: '"opsz" 14' }}>
+        A contemporary retreat shaped by nature, architecture and quiet moments.
+      </p>
+<div className="absolute contents left-[978px] top-[593px]" data-node-id="70:1298" data-name="Location">
+        <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1135.5px] text-[20px] text-center text-white top-[593px] uppercase whitespace-nowrap" data-node-id="70:1299" style={{ fontVariationSettings: '"opsz" 14' }}>
+          AURLAND, NORWAY — 61° N · 07° E
+        </p>
+      </div>
+<div className="absolute left-[945px] top-[593px] size-[24px]" data-node-id="70:1535" data-name="MapPin">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMapPin} />
+      </div>
+      </div>
+<div className="absolute contents left-[80px] top-[38px]" data-node-id="70:1280" data-name="Navbar">
         <div className="absolute h-[56px] left-[80px] top-[38px] w-[112.71px]" data-node-id="170:3050" data-name="Logo">
           <div className="absolute inset-[-6.29%_0_0_0]">
             <img alt="" className="block max-w-none size-full" src={imgLogo} />
@@ -169,43 +214,8 @@ export function HomeGen() {
           </div>
         </a>
       </div>
-      <a className="absolute contents cursor-pointer left-[950px] top-[752px]" data-node-id="70:1288" data-name="CTA">
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1065.5px] text-[#f7f7f4] text-[30px] text-center top-[752px] uppercase whitespace-nowrap" data-node-id="70:1289" style={{ fontVariationSettings: '"opsz" 14' }}>
-          discover still.
-        </p>
-        <div className="absolute flex h-[21px] items-center justify-center left-[1198px] top-[760px] w-[18px]" data-node-id="70:1290">
-          <div className="flex-none rotate-[-49.4deg]">
-            <div className="h-0 relative w-[27.659px]">
-              <div className="absolute inset-[-7.36px_-3.62%]">
-                <img alt="" className="block max-w-none size-full" src={imgArrow4} />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute h-0 left-[952px] top-[794px] w-[228px]" data-node-id="70:1291">
-          <div className="absolute inset-[-1.5px_0_0_0]">
-            <img alt="" className="block max-w-none size-full" src={imgLine1} />
-          </div>
-        </div>
-      </a>
-      <div className="absolute contents left-[223px] top-[174px]" data-node-id="70:1292" data-name="Frame">
-        <div className="absolute h-[620px] left-[223px] top-[174px] w-[480px]" data-node-id="70:1293" data-name="Subtract">
-          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgSubtract} />
-        </div>
-        <p className="[word-break:break-word] absolute font-manrope font-bold leading-[0] left-[240px] text-[0px] text-black top-[228px] whitespace-nowrap" data-node-id="70:1296">
-          <span className="font-manrope font-normal leading-[normal] text-[36px]">{`Room for `}</span>
-          <span className="leading-[normal] text-[39px]">stillness.</span>
-        </p>
-      </div>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[949px] text-[22px] text-white top-[646px] w-[416px]" data-node-id="70:1297" style={{ fontVariationSettings: '"opsz" 14' }}>
-        A contemporary retreat shaped by nature, architecture and quiet moments.
-      </p>
-      <div className="absolute contents left-[978px] top-[593px]" data-node-id="70:1298" data-name="Location">
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1135.5px] text-[20px] text-center text-white top-[593px] uppercase whitespace-nowrap" data-node-id="70:1299" style={{ fontVariationSettings: '"opsz" 14' }}>
-          AURLAND, NORWAY — 61° N · 07° E
-        </p>
-      </div>
-      <div className="absolute contents left-[632px] top-[977px]" data-node-id="70:1300">
+      <div className="absolute left-0 top-0 w-[1440px] h-[1024px] pointer-events-none [&>*]:pointer-events-auto" style={{ transform: `translateY(${heroH - 1024}px)` }}>
+<div className="absolute contents left-[632px] top-[977px]" data-node-id="70:1300">
         <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[719.5px] text-[#f7f7f4] text-[18px] text-center top-[977px] uppercase whitespace-nowrap" data-node-id="70:1301" style={{ fontVariationSettings: '"opsz" 14' }}>
           scroll to explore
         </p>
@@ -219,22 +229,25 @@ export function HomeGen() {
           </div>
         </div>
       </div>
-      <div className="absolute h-0 left-[83px] top-[1509px] w-[560px]" data-node-id="70:1303">
+      </div>
+      <div className="absolute left-0 w-[1440px] h-[8102px] pointer-events-none [&>*]:pointer-events-auto" style={{ top: heroH - 1024 }}>
+<div className="absolute bg-[#e7e9e5] h-[1284px] left-0 top-[1833px] w-[1440px] bleed" data-node-id="70:1276" />
+<div className="absolute h-0 left-[83px] top-[1509px] w-[560px]" data-node-id="70:1303">
         <div className="absolute inset-[-2px_0_0_0]">
           <img alt="" className="block max-w-none size-full" src={imgLine5} />
         </div>
       </div>
-      <div className="[word-break:break-word] absolute font-manrope font-normal leading-[0] left-[80px] text-[#1d2524] text-[68px] top-[1245px] w-[628px]" data-node-id="70:1304">
+<div className="[word-break:break-word] absolute font-manrope font-normal leading-[0] left-[80px] text-[#1d2524] text-[68px] top-[1245px] w-[628px]" data-node-id="70:1304">
         <p className="leading-[89px] mb-0">Let the landscape</p>
         <p className="leading-[89px]">set the pace.</p>
       </div>
-      <p className="[word-break:break-word] absolute font-manrope font-normal leading-[89px] left-[800px] text-[#1d2524] text-[68px] top-[4123px] w-[371px]" data-node-id="70:1305">
+<p className="[word-break:break-word] absolute font-manrope font-normal leading-[89px] left-[800px] text-[#1d2524] text-[68px] top-[4123px] w-[371px]" data-node-id="70:1305">
         Beyond the ordinary.
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[703px] text-[#53615d] text-[24px] top-[1509px] w-[657px]" data-node-id="70:1306" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[703px] text-[#53615d] text-[24px] top-[1509px] w-[657px]" data-node-id="70:1306" style={{ fontVariationSettings: '"opsz" 14' }}>
         At STILL., days unfold at their own rhythm. Framed by the Aurlandsfjord, our retreat brings architecture, nature and quiet comfort together — leaving space for whatever you came here to find.
       </p>
-      <a className="absolute contents cursor-pointer left-[703px] top-[1675px]" data-node-id="70:1307" data-name="CTA Menu">
+<a className="absolute contents cursor-pointer left-[703px] top-[1675px]" data-node-id="70:1307" data-name="CTA Menu">
         <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[834px] text-[#344d46] text-[24px] text-center top-[1675px] uppercase whitespace-nowrap" data-node-id="70:1308" style={{ fontVariationSettings: '"opsz" 14' }}>
           discover our spaces
         </p>
@@ -253,15 +266,15 @@ export function HomeGen() {
           </div>
         </div>
       </a>
-      <div className="absolute h-0 left-[784px] top-[4366px] w-[576px]" data-node-id="70:1311">
+<div className="absolute h-0 left-[784px] top-[4366px] w-[576px]" data-node-id="70:1311">
         <div className="absolute inset-[-2px_0_0_0]">
           <img alt="" className="block max-w-none size-full" src={imgLine7} />
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[79px] text-[#53615d] text-[24px] top-[4366px] w-[618px]" data-node-id="70:1312" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[79px] text-[#53615d] text-[24px] top-[4366px] w-[618px]" data-node-id="70:1312" style={{ fontVariationSettings: '"opsz" 14' }}>
         Surrounded by towering mountains and the still waters of the Aurlandsfjord, STILL. offers a place to reconnect with nature. Here, the landscape is not simply a view — it becomes part of the experience.
       </p>
-      <a className="absolute contents cursor-pointer left-[392px] top-[4532px]" href="https://www.google.com/maps?q=60.90576,7.18698" data-node-id="70:1313" target="_blank" data-name="CTA Menu">
+<a className="absolute contents cursor-pointer left-[392px] top-[4532px]" href="https://www.google.com/maps?q=60.90576,7.18698" data-node-id="70:1313" target="_blank" data-name="CTA Menu">
         <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[527.5px] text-[#344d46] text-[24px] text-center top-[4532px] uppercase whitespace-nowrap" data-node-id="70:1314" style={{ fontVariationSettings: '"opsz" 14' }}>
           explore the location
         </p>
@@ -280,89 +293,89 @@ export function HomeGen() {
           </div>
         </div>
       </a>
-      <p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[1122px] whitespace-nowrap" data-node-id="70:1322" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[1122px] whitespace-nowrap" data-node-id="70:1322" style={{ fontVariationSettings: '"opsz" 14' }}>
         01 / THE PHILOSOPHY
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1100px] text-[#53615d] text-[20px] top-[1122px] whitespace-nowrap" data-node-id="70:1323" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1100px] text-[#53615d] text-[20px] top-[1122px] whitespace-nowrap" data-node-id="70:1323" style={{ fontVariationSettings: '"opsz" 14' }}>
         STILL. — AURLAND, NORWAY
       </p>
-      <p className="[word-break:break-word] absolute font-manrope font-normal leading-[89px] left-[80px] text-[#1d2524] text-[68px] top-[2034px] whitespace-nowrap" data-node-id="70:1324">
+<p className="[word-break:break-word] absolute font-manrope font-normal leading-[89px] left-[80px] text-[#1d2524] text-[68px] top-[2034px] whitespace-nowrap" data-node-id="70:1324">
         Spaces shaped by the view.
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[1931px] whitespace-nowrap" data-node-id="70:1325" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[1931px] whitespace-nowrap" data-node-id="70:1325" style={{ fontVariationSettings: '"opsz" 14' }}>
         02 / ACCOMMODATION
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1170px] text-[#53615d] text-[20px] top-[1931px] whitespace-nowrap" data-node-id="70:1326" style={{ fontVariationSettings: '"opsz" 14' }}>{`20 ROOMS & SUITES`}</p>
-      <p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[3206px] whitespace-nowrap" data-node-id="70:1327" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1170px] text-[#53615d] text-[20px] top-[1931px] whitespace-nowrap" data-node-id="70:1326" style={{ fontVariationSettings: '"opsz" 14' }}>{`20 ROOMS & SUITES`}</p>
+<p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[3206px] whitespace-nowrap" data-node-id="70:1327" style={{ fontVariationSettings: '"opsz" 14' }}>
         03 / THE SURROUNDINGS
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1065px] text-[#53615d] text-[20px] top-[3206px] whitespace-nowrap" data-node-id="70:1328" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1065px] text-[#53615d] text-[20px] top-[3206px] whitespace-nowrap" data-node-id="70:1328" style={{ fontVariationSettings: '"opsz" 14' }}>
         AURLAND — WESTERN NORWAY
       </p>
-      <HomeAccordion className="absolute h-[842px] left-[80px] top-[2182px] w-[1280px]" />
-      <div className="absolute h-[757px] left-[80px] top-[3285px] w-[1280px]" data-node-id="70:1349" data-name="image 2">
+<HomeAccordion className="absolute h-[842px] left-[80px] top-[2182px] w-[1280px]" />
+<div className="absolute h-[757px] left-[80px] top-[3285px] w-[1280px]" data-node-id="70:1349" data-name="image 2">
         <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgImage3} />
       </div>
-      <div className="absolute bg-[#e7e9e5] h-[1910px] left-0 top-[4669px] w-[1440px] bleed" data-node-id="70:1351" />
-      <div className="absolute h-0 left-[80px] top-[5023px] w-[560px]" data-node-id="70:1352">
+<div className="absolute bg-[#e7e9e5] h-[1910px] left-0 top-[4669px] w-[1440px] bleed" data-node-id="70:1351" />
+<div className="absolute h-0 left-[80px] top-[5023px] w-[560px]" data-node-id="70:1352">
         <div className="absolute inset-[-2px_0_0_0]">
           <img alt="" className="block max-w-none size-full" src={imgLine5} />
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[700px] text-[#53615d] text-[24px] top-[5023px] w-[657px]" data-node-id="70:1353" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[700px] text-[#53615d] text-[24px] top-[5023px] w-[657px]" data-node-id="70:1353" style={{ fontVariationSettings: '"opsz" 14' }}>
         From the warmth of a fjordside sauna to seasonal flavours and unhurried walks, every experience invites you to take your time.
       </p>
-      <p className="[word-break:break-word] absolute font-manrope font-normal leading-[89px] left-[80px] text-[#1d2524] text-[68px] top-[4870px] whitespace-nowrap" data-node-id="70:1354">
+<p className="[word-break:break-word] absolute font-manrope font-normal leading-[89px] left-[80px] text-[#1d2524] text-[68px] top-[4870px] whitespace-nowrap" data-node-id="70:1354">
         Nothing to rush.
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[4767px] whitespace-nowrap" data-node-id="70:1355" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[80px] text-[#53615d] text-[20px] top-[4767px] whitespace-nowrap" data-node-id="70:1355" style={{ fontVariationSettings: '"opsz" 14' }}>
         04 / EXPERIENCES
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1147px] text-[#53615d] text-[20px] top-[4767px] whitespace-nowrap" data-node-id="70:1356" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1147px] text-[#53615d] text-[20px] top-[4767px] whitespace-nowrap" data-node-id="70:1356" style={{ fontVariationSettings: '"opsz" 14' }}>
         THE STILL. EXPERIENCE
       </p>
-      <div className="absolute contents left-[80px] top-[5198px]" data-node-id="70:1357" data-name="Mask group">
+<div className="absolute contents left-[80px] top-[5198px]" data-node-id="70:1357" data-name="Mask group">
         <div className="absolute left-[80.96px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-0.955px_0px] mask-size-[662.107px_793px] size-[835.994px] top-[5198px]" data-node-id="70:1359" style={{ maskImage: `url("${imgImage4}")` }} data-name="image 3">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
         </div>
       </div>
-      <div className="absolute contents left-[782px] top-[5302px]" data-node-id="70:1360" data-name="Mask group">
+<div className="absolute contents left-[782px] top-[5302px]" data-node-id="70:1360" data-name="Mask group">
         <div className="absolute h-[450.069px] left-[687.38px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[94.616px_0.585px] mask-size-[578px_449px] top-[5301.42px] w-[674.905px]" data-node-id="70:1362" style={{ maskImage: `url("${imgImage6}")` }} data-name="image 4">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage7} />
         </div>
       </div>
-      <div className="absolute contents left-[782px] top-[5968px]" data-node-id="70:1363" data-name="Mask group">
+<div className="absolute contents left-[782px] top-[5968px]" data-node-id="70:1363" data-name="Mask group">
         <div className="absolute h-[656px] left-[510px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[272px_90px] mask-size-[511px_362px] top-[5878px] w-[985px]" data-node-id="70:1365" style={{ maskImage: `url("${imgImage8}")` }} data-name="image 5">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage9} />
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[722px] text-[#53615d] text-[20px] top-[6025px] whitespace-nowrap" data-node-id="70:1366" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[722px] text-[#53615d] text-[20px] top-[6025px] whitespace-nowrap" data-node-id="70:1366" style={{ fontVariationSettings: '"opsz" 14' }}>
         01
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-medium leading-[normal] left-[80px] text-[30px] text-[color:var(--charcoal,#1d2524)] top-[6018px] whitespace-nowrap" data-node-id="70:1367" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-medium leading-[normal] left-[80px] text-[30px] text-[color:var(--charcoal,#1d2524)] top-[6018px] whitespace-nowrap" data-node-id="70:1367" style={{ fontVariationSettings: '"opsz" 14' }}>
         Fjordside Sauna
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1335px] text-[#53615d] text-[20px] top-[5785px] whitespace-nowrap" data-node-id="70:1368" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1335px] text-[#53615d] text-[20px] top-[5785px] whitespace-nowrap" data-node-id="70:1368" style={{ fontVariationSettings: '"opsz" 14' }}>
         02
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-medium leading-[normal] left-[782px] text-[30px] text-[color:var(--charcoal,#1d2524)] top-[5778px] whitespace-nowrap" data-node-id="70:1369" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-medium leading-[normal] left-[782px] text-[30px] text-[color:var(--charcoal,#1d2524)] top-[5778px] whitespace-nowrap" data-node-id="70:1369" style={{ fontVariationSettings: '"opsz" 14' }}>
         Seasonal Dining
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1334px] text-[#53615d] text-[20px] top-[6364px] whitespace-nowrap" data-node-id="70:1370" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1334px] text-[#53615d] text-[20px] top-[6364px] whitespace-nowrap" data-node-id="70:1370" style={{ fontVariationSettings: '"opsz" 14' }}>
         03
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-medium leading-[normal] left-[782px] text-[30px] text-[color:var(--charcoal,#1d2524)] top-[6357px] whitespace-nowrap" data-node-id="70:1371" style={{ fontVariationSettings: '"opsz" 14' }}>{`Nature & Trails`}</p>
-      <div className="[word-break:break-word] absolute font-dm font-normal leading-[0] left-[80px] text-[#53615d] text-[24px] top-[6085px] w-[474px] whitespace-pre-wrap" data-node-id="70:1372" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-medium leading-[normal] left-[782px] text-[30px] text-[color:var(--charcoal,#1d2524)] top-[6357px] whitespace-nowrap" data-node-id="70:1371" style={{ fontVariationSettings: '"opsz" 14' }}>{`Nature & Trails`}</p>
+<div className="[word-break:break-word] absolute font-dm font-normal leading-[0] left-[80px] text-[#53615d] text-[24px] top-[6085px] w-[474px] whitespace-pre-wrap" data-node-id="70:1372" style={{ fontVariationSettings: '"opsz" 14' }}>
         <p className="leading-[normal] mb-0">{`Warmth, water and uninterrupted views. `}</p>
         <p className="leading-[normal]">A quiet ritual inspired by Nordic traditions.</p>
       </div>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[782px] text-[#53615d] text-[24px] top-[6424px] w-[552px]" data-node-id="70:1373" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[782px] text-[#53615d] text-[24px] top-[6424px] w-[552px]" data-node-id="70:1373" style={{ fontVariationSettings: '"opsz" 14' }}>
         Discover the beauty of Aurland at your own pace, from peaceful waterfront walks to mountain trails.
       </p>
-      <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[782px] text-[#53615d] text-[24px] top-[5845px] w-[492px]" data-node-id="70:1374" style={{ fontVariationSettings: '"opsz" 14' }}>
+<p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[782px] text-[#53615d] text-[24px] top-[5845px] w-[492px]" data-node-id="70:1374" style={{ fontVariationSettings: '"opsz" 14' }}>
         Thoughtfully prepared dishes inspired by local ingredients and the changing seasons.
       </p>
-      <div className="absolute contents left-[80px] top-[6673px]" data-node-id="81:75" data-name="Invitation">
+<div className="absolute contents left-[80px] top-[6673px]" data-node-id="81:75" data-name="Invitation">
         <div className="absolute bg-[#344d46] h-[917px] left-[80px] top-[6673px] w-[1279px]" data-node-id="70:1375" />
         <p className="[word-break:break-word] absolute font-dm font-semibold leading-[normal] left-[142.12px] text-[#e7e9e5] text-[20px] top-[6740px] whitespace-nowrap" data-node-id="70:1376" style={{ fontVariationSettings: '"opsz" 14' }}>
           05 / INVITATION
@@ -922,7 +935,7 @@ export function HomeGen() {
           </div>
         </div>
       </div>
-      <div className="absolute contents left-0 top-[7702px]" data-node-id="70:1512" data-name="Footer">
+<div className="absolute contents left-0 top-[7702px]" data-node-id="70:1512" data-name="Footer">
         <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[7702px] w-[1440px] bleed" data-node-id="70:1513" />
         <button className="absolute block cursor-pointer h-[90.428px] left-[80px] top-[7748px] w-[182.001px]" data-node-id="170:3102" data-name="Logo">
           <div className="absolute inset-[-3.86%_0_0_0]">
@@ -1011,13 +1024,11 @@ export function HomeGen() {
           </div>
         </button>
       </div>
-      <div className="absolute inset-[7.32%_32.71%_92.38%_65.63%]" data-node-id="70:1535" data-name="MapPin">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMapPin} />
-      </div>
-      <div className="absolute h-[202px] left-[517px] top-[3563px] w-[406.56px]" data-node-id="170:3077" data-name="Logo">
+<div className="absolute h-[202px] left-[517px] top-[3563px] w-[406.56px]" data-node-id="170:3077" data-name="Logo">
         <div className="absolute inset-[-4.32%_0_0_0]">
           <img alt="" className="block max-w-none size-full" src={imgLogo2} />
         </div>
+      </div>
       </div>
     </div>
   );
