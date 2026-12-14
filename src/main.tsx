@@ -44,6 +44,27 @@ const router = createBrowserRouter(
   { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
 );
 
+
+/* GitHub Pages lets browsers cache index.html for 10 minutes. After a new deploy, make sure visitors
+   get the fresh build: compare the bundle name in the live index.html with the one running now. */
+function ensureFreshBuild() {
+  try {
+    const current = [...document.scripts].map((s) => s.src).find((s) => /\/assets\/index-[^/]+\.js$/.test(s));
+    if (!current || sessionStorage.getItem("still:reloaded")) return;
+    fetch(`${import.meta.env.BASE_URL}?v=${Date.now()}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((html) => {
+        const live = html.match(/assets\/index-[^"']+\.js/)?.[0];
+        if (live && !current.endsWith(live)) {
+          sessionStorage.setItem("still:reloaded", "1");
+          location.reload();
+        }
+      })
+      .catch(() => {});
+  } catch { /* storage blocked — ignore */ }
+}
+if (import.meta.env.PROD) window.addEventListener("load", ensureFreshBuild);
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RouterProvider router={router} />
