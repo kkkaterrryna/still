@@ -22,7 +22,10 @@ body { font-family: var(--font-dm); -webkit-font-smoothing: antialiased; -moz-os
 img { user-select: none; -webkit-user-drag: none; }
 
 /* Artboard: the 1440px Figma frame scaled to the viewport width */
-.artboard { position: relative; width: 1440px; zoom: var(--k, 1); }
+.artboard { position: relative; width: 1440px; margin: 0 auto; zoom: var(--k, 1); --g: 0px; }
+/* full-bleed backgrounds reach the screen edges when the layout is centred on very wide monitors */
+.artboard .bleed { left: calc(-1 * var(--g)) !important; width: calc(1440px + 2 * var(--g)) !important; }
+.artboard .hero-bleed { left: min(-82px, calc(-1 * var(--g))) !important; width: max(2016px, calc(1440px + 2 * var(--g))) !important; }
 
 /* interactive affordances */
 .artboard [data-act] { cursor: pointer; }

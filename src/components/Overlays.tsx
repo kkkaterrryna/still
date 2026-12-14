@@ -71,9 +71,9 @@ function Arrow() {
 function GetInTouch({ onHome, onClose }: { onHome: () => void; onClose: () => void }) {
   return (
     <div className="bg-[#f7f7f4] content-stretch flex flex-col items-start justify-between pb-[32px] pl-[35px] pr-[36px] pt-[26px] relative size-full">
-      <div className="content-stretch flex flex-col h-[71px] items-start relative shrink-0 w-full">
-        <div className="flex flex-[1_0_0] items-center min-h-px w-full"><Head onHome={onHome} onClose={onClose} /></div>
-        <div className="flex-[1_0_0] min-h-px relative w-full">
+      <div className="relative h-[71px] shrink-0 w-full">
+        <div className="absolute left-0 right-0 top-0 h-[35.5px] flex items-center"><Head onHome={onHome} onClose={onClose} /></div>
+        <div className="absolute left-0 right-0 top-[53.25px] h-0">
           <div className="absolute inset-[-1px_0_0_0]"><img alt="" className="block max-w-none size-full" src={lineTop} /></div>
         </div>
       </div>

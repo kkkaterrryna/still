@@ -81,7 +81,7 @@ export function RoomsGen() {
       <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1100px] text-[#53615d] text-[20px] top-[217px] whitespace-nowrap" data-node-id="70:1015" style={{ fontVariationSettings: '"opsz" 14' }}>
         STILL. — AURLAND, NORWAY
       </p>
-      <div className="absolute h-0 left-0 top-[141px] w-[1440px]" data-node-id="70:1016">
+      <div className="absolute h-0 left-0 top-[141px] w-[1440px] bleed" data-node-id="70:1016">
         <div className="absolute inset-[-13px_-1.04%_-19px_-1.04%]">
           <img alt="" className="block max-w-none size-full" src={imgLine4} />
         </div>
@@ -114,8 +114,8 @@ export function RoomsGen() {
           </div>
         </div>
       </button>
-      <div className="absolute bg-[#e7e9e5] h-[805px] left-0 top-[1224px] w-[1440px]" data-node-id="70:1024" />
-      <div className="absolute bg-[#e7e9e5] h-[1213px] left-px top-[3236px] w-[1440px]" data-node-id="70:1025" />
+      <div className="absolute bg-[#e7e9e5] h-[805px] left-0 top-[1224px] w-[1440px] bleed" data-node-id="70:1024" />
+      <div className="absolute bg-[#e7e9e5] h-[1213px] left-px top-[3236px] w-[1440px] bleed" data-node-id="70:1025" />
       <button className="absolute content-stretch cursor-pointer flex items-center justify-between left-[79px] top-[1438px] w-[1281px]" data-node-id="92:781" data-name="Fjord">
         <div className="[word-break:break-word] content-stretch flex items-center justify-between relative shrink-0 text-left w-[297px] whitespace-nowrap" data-node-id="92:780">
           <p className="font-dm font-normal leading-[normal] relative shrink-0 text-[#53615d] text-[24px]" data-node-id="70:1027" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -317,7 +317,7 @@ export function RoomsGen() {
       </div>
       <div className="absolute contents left-[80px] top-[2246px]" data-node-id="70:1083" data-name="Mask group">
         <div className="absolute left-[-181px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[261px_0px] mask-size-[600px_861px] size-[861px] top-[2246px]" data-node-id="70:1085" style={{ maskImage: `url("${imgImage7}")` }} data-name="image 7">
-          <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage8} />
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage8} />
         </div>
       </div>
       <div className="absolute contents left-[761px] top-[3457px]" data-node-id="70:1086" data-name="Mask group">
@@ -415,7 +415,7 @@ export function RoomsGen() {
         The most exclusive stay at STILL. A spacious private retreat where considered design, natural materials and uninterrupted fjord views create a world of quiet comfort.
       </p>
       <div className="absolute h-[640px] left-[80px] top-[5221px] w-[1281px]" data-node-id="70:1126">
-        <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgRectangle17} />
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgRectangle17} />
       </div>
       <div className="absolute contents left-[989px] top-[5980px]" data-node-id="70:1127" data-name="Column3">
         <div className="absolute h-[22px] left-[989px] top-[5982px] w-[25px]" data-node-id="70:1128">
@@ -504,7 +504,7 @@ export function RoomsGen() {
       <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1273px] text-[#53615d] text-[20px] top-[4548px] whitespace-nowrap" data-node-id="70:1174" style={{ fontVariationSettings: '"opsz" 14' }}>
         03 OF 03
       </p>
-      <div className="absolute bg-[#e7e9e5] h-[622px] left-px top-[6221px] w-[1440px]" data-node-id="70:1175" />
+      <div className="absolute bg-[#e7e9e5] h-[622px] left-px top-[6221px] w-[1440px] bleed" data-node-id="70:1175" />
       <div className="[word-break:break-word] absolute contents leading-[normal] left-[81px] top-[6448px]" data-node-id="70:1176" data-name="Your Stay">
         <p className="absolute font-dm font-normal left-[142.8px] text-[#53615d] text-[20px] top-[6519px] w-[199.025px]" data-node-id="70:1177" style={{ fontVariationSettings: '"opsz" 14' }}>
           Check-in from 15:00
@@ -581,7 +581,7 @@ export function RoomsGen() {
         </div>
       </a>
       <div className="absolute contents left-0 top-[7702px]" data-node-id="70:1201" data-name="Footer">
-        <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[7702px] w-[1440px]" data-node-id="70:1202" />
+        <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[7702px] w-[1440px] bleed" data-node-id="70:1202" />
         <a className="absolute block cursor-pointer h-[90.428px] left-[84px] top-[7748px] w-[182.001px]" data-node-id="170:3128" data-name="Logo">
           <div className="absolute inset-[-3.86%_0_0_0]">
             <img alt="" className="block max-w-none size-full" src={imgLogo1} />
@@ -708,7 +708,7 @@ export function RoomsGen() {
         <div className="absolute flex h-[825px] items-center justify-center left-[761px] top-[415px] w-[600px]" data-node-id="70:1264">
           <div className="-scale-y-100 flex-none rotate-180">
             <div className="h-[825px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[0px_11px] mask-size-[600px_678px] relative w-[600px]" style={{ maskImage: `url("${imgImage10}")` }} data-name="image 8">
-              <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage11} />
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage11} />
             </div>
           </div>
         </div>

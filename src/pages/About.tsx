@@ -37,7 +37,7 @@ export default function About() {
   return (
     <Artboard height={9088}>
       <div className="bg-[#f7f7f4] absolute inset-0" data-name="About">
-        <div className="absolute bg-[#e7e9e5] h-[1826px] left-0 top-[3349px] w-[1440px]" />
+        <div className="absolute bg-[#e7e9e5] h-[1826px] left-0 top-[3349px] w-[1440px] bleed" />
         <InnerNav active="about" />
 
         {/* 01 — intro */}
@@ -118,7 +118,7 @@ export default function About() {
         <Photo x={799} y={5367} w={564} h={1001} src={A("3cddf4f72244393c.png")} />
 
         {/* 05 — getting here */}
-        <div className="absolute bg-[#e7e9e5] h-[1278px] left-0 top-[6482px] w-[1440px]" />
+        <div className="absolute bg-[#e7e9e5] h-[1278px] left-0 top-[6482px] w-[1440px] bleed" />
         <Label x={82} y={6580} semi>05 / GETTING HERE</Label>
         <Label x={1107} y={6580}>THE JOURNEY IS PART OF IT</Label>
         <H1 x={82} y={6666} w={828}>Closer than you think.</H1>

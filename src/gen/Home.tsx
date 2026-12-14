@@ -130,12 +130,12 @@ const imgLogo2 = A("ad4c6ed63912669d.svg");
 export function HomeGen() {
   return (
     <div className="bg-[#f7f7f4] relative size-full" data-node-id="70:1275" data-name="Home">
-      <div className="absolute bg-[#e7e9e5] h-[1284px] left-0 top-[1833px] w-[1440px]" data-node-id="70:1276" />
+      <div className="absolute bg-[#e7e9e5] h-[1284px] left-0 top-[1833px] w-[1440px] bleed" data-node-id="70:1276" />
       <div className="absolute contents left-[-82px] top-0" data-node-id="70:1277" data-name="BG">
-        <div className="absolute h-[1024px] left-[-82px] top-0 w-[2016px]" data-node-id="70:1278" data-name="Тихий фьорд и светлый домик 1">
-          <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img1} />
+        <div className="absolute h-[1024px] left-[-82px] top-0 w-[2016px] hero-bleed" data-node-id="70:1278" data-name="Тихий фьорд и светлый домик 1">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img1} />
         </div>
-        <div className="absolute bg-gradient-to-b from-[#00000080] from-[9.135%] h-[1024px] left-0 to-[#00000080] to-[83%] top-0 via-[#6d6d6d05] via-[51.916%] w-[1440px]" data-node-id="70:1279" />
+        <div className="absolute bg-gradient-to-b from-[#00000080] from-[9.135%] h-[1024px] left-0 to-[#00000080] to-[83%] top-0 via-[#6d6d6d05] via-[51.916%] w-[1440px] bleed" data-node-id="70:1279" />
       </div>
       <div className="absolute contents left-[80px] top-[38px]" data-node-id="70:1280" data-name="Navbar">
         <div className="absolute h-[56px] left-[80px] top-[38px] w-[112.71px]" data-node-id="170:3050" data-name="Logo">
@@ -303,7 +303,7 @@ export function HomeGen() {
       <div className="absolute h-[757px] left-[80px] top-[3285px] w-[1280px]" data-node-id="70:1349" data-name="image 2">
         <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgImage3} />
       </div>
-      <div className="absolute bg-[#e7e9e5] h-[1910px] left-0 top-[4669px] w-[1440px]" data-node-id="70:1351" />
+      <div className="absolute bg-[#e7e9e5] h-[1910px] left-0 top-[4669px] w-[1440px] bleed" data-node-id="70:1351" />
       <div className="absolute h-0 left-[80px] top-[5023px] w-[560px]" data-node-id="70:1352">
         <div className="absolute inset-[-2px_0_0_0]">
           <img alt="" className="block max-w-none size-full" src={imgLine5} />
@@ -323,17 +323,17 @@ export function HomeGen() {
       </p>
       <div className="absolute contents left-[80px] top-[5198px]" data-node-id="70:1357" data-name="Mask group">
         <div className="absolute left-[80.96px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-0.955px_0px] mask-size-[662.107px_793px] size-[835.994px] top-[5198px]" data-node-id="70:1359" style={{ maskImage: `url("${imgImage4}")` }} data-name="image 3">
-          <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
         </div>
       </div>
       <div className="absolute contents left-[782px] top-[5302px]" data-node-id="70:1360" data-name="Mask group">
         <div className="absolute h-[450.069px] left-[687.38px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[94.616px_0.585px] mask-size-[578px_449px] top-[5301.42px] w-[674.905px]" data-node-id="70:1362" style={{ maskImage: `url("${imgImage6}")` }} data-name="image 4">
-          <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage7} />
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage7} />
         </div>
       </div>
       <div className="absolute contents left-[782px] top-[5968px]" data-node-id="70:1363" data-name="Mask group">
         <div className="absolute h-[656px] left-[510px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[272px_90px] mask-size-[511px_362px] top-[5878px] w-[985px]" data-node-id="70:1365" style={{ maskImage: `url("${imgImage8}")` }} data-name="image 5">
-          <img alt="" loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage9} />
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage9} />
         </div>
       </div>
       <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[722px] text-[#53615d] text-[20px] top-[6025px] whitespace-nowrap" data-node-id="70:1366" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -923,7 +923,7 @@ export function HomeGen() {
         </div>
       </div>
       <div className="absolute contents left-0 top-[7702px]" data-node-id="70:1512" data-name="Footer">
-        <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[7702px] w-[1440px]" data-node-id="70:1513" />
+        <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[7702px] w-[1440px] bleed" data-node-id="70:1513" />
         <button className="absolute block cursor-pointer h-[90.428px] left-[80px] top-[7748px] w-[182.001px]" data-node-id="170:3102" data-name="Logo">
           <div className="absolute inset-[-3.86%_0_0_0]">
             <img alt="" className="block max-w-none size-full" src={imgLogo1} />

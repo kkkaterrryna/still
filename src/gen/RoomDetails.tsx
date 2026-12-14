@@ -62,7 +62,7 @@ const imgArrow7 = A("c0af9fef41592ccc.svg");
 export function RoomDetailsGen({ variant }: { variant: "Default" | "Variant2" | "Variant3" }) {
   return (
     <div className="bg-[#f7f7f4] relative size-full" data-node-id="82:1126" data-name="Room Details">
-      <div className="absolute bg-[#e7e9e5] h-[1247px] left-0 top-[1749px] w-[1440px]" data-node-id="82:1127" />
+      <div className="absolute bg-[#e7e9e5] h-[1247px] left-0 top-[1749px] w-[1440px] bleed" data-node-id="82:1127" />
       <div className="absolute contents left-[80px] top-[41px]" data-node-id="82:1128" data-name="Navbar">
         <a className="absolute block cursor-pointer h-[56px] left-[80px] top-[41px] w-[112.71px]" data-node-id="170:3422" data-name="Logo">
           <div className="absolute inset-[-6.29%_0_0_0]">
@@ -106,7 +106,7 @@ export function RoomDetailsGen({ variant }: { variant: "Default" | "Variant2" | 
       <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[1293px] text-[#53615d] text-[20px] top-[515px] whitespace-nowrap" data-node-id="82:1139" style={{ fontVariationSettings: '"opsz" 14' }}>
         01 — 03
       </p>
-      <div className="absolute h-0 left-0 top-[141px] w-[1440px]" data-node-id="82:1140">
+      <div className="absolute h-0 left-0 top-[141px] w-[1440px] bleed" data-node-id="82:1140">
         <div className="absolute inset-[-13px_-1.04%_-19px_-1.04%]">
           <img alt="" className="block max-w-none size-full" src={imgLine3} />
         </div>
@@ -125,21 +125,7 @@ export function RoomDetailsGen({ variant }: { variant: "Default" | "Variant2" | 
           </div>
         </div>
       </a>
-      <a className="absolute contents cursor-pointer left-[720px] top-[1362px]" data-node-id="82:1149" data-name="CTA">
-        <div className="absolute bg-[#344d46] h-[77px] left-[720px] top-[1362px] w-[646px]" data-node-id="82:1150" />
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-dm font-normal leading-[normal] left-[839.93px] text-[#f7f7f4] text-[24px] text-center top-[1385px] uppercase w-[201.56px]" data-node-id="82:1151" style={{ fontVariationSettings: '"opsz" 14' }}>
-          Book this room
-        </p>
-        <div className="absolute flex h-[14px] items-center justify-center left-[1332.74px] top-[1393px] w-[14.109px]" data-node-id="82:1152">
-          <div className="flex-none rotate-[-44.78deg] skew-x-[0.45deg]">
-            <div className="h-0 relative w-[19.876px]">
-              <div className="absolute inset-[-7.36px_-5.03%]">
-                <img alt="" className="block max-w-none size-full" src={imgArrow1} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </a>
+      
       <p className="[word-break:break-word] absolute font-dm font-normal leading-[normal] left-[720px] text-[#53615d] text-[24px] top-[1213px] whitespace-nowrap" data-node-id="82:1163" style={{ fontVariationSettings: '"opsz" 14' }}>
         FROM / PER NIGHT
       </p>
@@ -228,7 +214,7 @@ export function RoomDetailsGen({ variant }: { variant: "Default" | "Variant2" | 
       </div>
       <Faq items={FAQ} />
       <div className="absolute contents left-0 top-[5116px]" data-node-id="82:1307" data-name="Footer">
-        <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[5116px] w-[1440px]" data-node-id="82:1308" />
+        <div className="absolute bg-[#1d2524] h-[400px] left-0 top-[5116px] w-[1440px] bleed" data-node-id="82:1308" />
         <a className="absolute block cursor-pointer h-[90.428px] left-[80px] top-[5162px] w-[182.001px]" data-node-id="170:3188" data-name="Logo">
           <div className="absolute inset-[-3.86%_0_0_0]">
             <img alt="" className="block max-w-none size-full" src={imgLogo1} />

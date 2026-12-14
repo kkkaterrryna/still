@@ -77,7 +77,7 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
       {isDefault && (
         <>
           <Gallery room="fjord" className="absolute inset-[7.6%_53.26%_67.7%_0.08%]" />
-          <div className="absolute gap-x-[37px] gap-y-[70px] grid grid-cols-[___minmax(0,1fr)_minmax(0,1fr)_fit-content(100%)] grid-rows-[___fit-content(100%)_minmax(0,1fr)_minmax(0,1fr)] inset-[51.38%_0_39.32%_0]" data-node-id="82:1208">
+          <div className="absolute gap-x-[37px] gap-y-[70px] grid grid-cols-[___minmax(0,1fr)_minmax(0,1fr)_fit-content(100%)] grid-rows-[fit-content(100%)_auto_auto] inset-x-0 top-[51.38%]" data-node-id="82:1208">
             <div className="col-1 content-stretch flex gap-[21px] items-center justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="82:1209">
               <div className="content-stretch flex flex-col gap-[33px] items-start relative shrink-0 w-[24px]" data-node-id="82:1210">
                 <div className="relative shrink-0 size-[24px]" data-node-id="82:1211" data-name="Frame">
@@ -297,8 +297,8 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
       {isVariant2 && (
         <>
           <Gallery room="panorama" className="absolute inset-[7.6%_53.26%_67.7%_0.08%]" />
-          <div className="absolute gap-x-[37px] gap-y-[70px] grid grid-cols-[___minmax(0,1fr)_minmax(0,1fr)_fit-content(100%)] grid-rows-[____fit-content(100%)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] inset-[51.38%_0_37.69%_0]" data-node-id="162:902">
-            <div className="col-1 content-stretch flex gap-[21px] items-center justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="162:903">
+          <div className="absolute gap-x-[37px] gap-y-[70px] grid grid-cols-[___minmax(0,1fr)_minmax(0,1fr)_fit-content(100%)] grid-rows-[fit-content(100%)_auto_auto] inset-x-0 top-[51.38%]" data-node-id="162:902">
+            <div className="col-1 content-stretch flex gap-[21px] items-center justify-self-start relative row-1 self-start shrink-0" data-node-id="162:903">
               <div className="content-stretch flex flex-col gap-[33px] items-start relative shrink-0 w-[24px]" data-node-id="162:904">
                 <div className="relative shrink-0 size-[24px]" data-node-id="162:905" data-name="Frame">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} />
@@ -332,7 +332,7 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
                 <p className="relative shrink-0 w-full" data-node-id="162:926" style={{ fontVariationSettings: '"opsz" 14' }}>{`Wardrobe & luggage space`}</p>
               </div>
             </div>
-            <div className="col-2 content-stretch flex gap-[21px] items-center justify-center justify-self-stretch relative row-[1/span_2] self-start shrink-0" data-node-id="162:927">
+            <div className="col-2 content-stretch flex gap-[21px] items-center justify-center justify-self-start relative row-1 self-start shrink-0" data-node-id="162:927">
               <div className="content-stretch flex flex-col gap-[33px] items-start relative shrink-0 w-[24px]" data-node-id="162:928">
                 <div className="relative shrink-0 size-[24px]" data-node-id="162:1050" data-name="Frame">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame1} />
@@ -372,7 +372,7 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
                 </p>
               </div>
             </div>
-            <div className="col-3 content-stretch flex gap-[18px] items-center justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="162:951">
+            <div className="col-3 content-stretch flex gap-[18px] items-center justify-self-start relative row-1 self-start shrink-0" data-node-id="162:951">
               <div className="content-stretch flex flex-col gap-[33px] items-start relative shrink-0 w-[24px]" data-node-id="162:952">
                 <div className="relative shrink-0 size-[24px]" data-node-id="162:953" data-name="Frame">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} />
@@ -406,12 +406,12 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
                 </p>
               </div>
             </div>
-            <div className="col-[1/span_3] justify-self-stretch relative row-3 self-stretch shrink-0" data-node-id="162:975">
+            <div className="col-[1/span_3] justify-self-stretch relative row-2 self-stretch shrink-0" data-node-id="162:975">
               <div className="absolute inset-[-2px_0_0_0]">
                 <img alt="" className="block max-w-none size-full" src={imgLine19} />
               </div>
             </div>
-            <div className="[word-break:break-word] col-1 content-stretch flex font-dm font-normal items-center justify-between leading-[normal] relative row-4 self-start shrink-0 text-[#53615d] text-[20px] w-[1285px] whitespace-nowrap" data-node-id="162:976">
+            <div className="[word-break:break-word] col-1 content-stretch flex font-dm font-normal items-center justify-between leading-[normal] relative row-3 self-start shrink-0 text-[#53615d] text-[20px] w-[1285px] whitespace-nowrap" data-node-id="162:976">
               <p className="relative shrink-0" data-node-id="162:977" style={{ fontVariationSettings: '"opsz" 14' }}>
                 PANORAMA SUITE / 42 M²
               </p>
@@ -521,8 +521,8 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
       {isVariant3 && (
         <>
           <Gallery room="signature" className="absolute inset-[7.6%_53.26%_67.7%_0.08%]" />
-          <div className="absolute gap-x-[37px] gap-y-[70px] grid grid-cols-[___minmax(0,1fr)_minmax(0,1fr)_fit-content(100%)] grid-rows-[____fit-content(100%)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] inset-[51.38%_0_37.69%_0]" data-node-id="162:1064">
-            <div className="col-1 content-stretch flex gap-[21px] items-center justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="162:1065">
+          <div className="absolute gap-x-[37px] gap-y-[70px] grid grid-cols-[___minmax(0,1fr)_minmax(0,1fr)_fit-content(100%)] grid-rows-[fit-content(100%)_auto_auto] inset-x-0 top-[51.38%]" data-node-id="162:1064">
+            <div className="col-1 content-stretch flex gap-[21px] items-center justify-self-start relative row-1 self-start shrink-0" data-node-id="162:1065">
               <div className="content-stretch flex flex-col gap-[33px] items-start relative shrink-0 w-[24px]" data-node-id="162:1066">
                 <div className="relative shrink-0 size-[24px]" data-node-id="162:1067" data-name="Frame">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} />
@@ -562,7 +562,7 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
                 <p className="relative shrink-0 w-full" data-node-id="162:1237" style={{ fontVariationSettings: '"opsz" 14' }}>{`Wardrobe & luggage space`}</p>
               </div>
             </div>
-            <div className="col-2 content-stretch flex gap-[21px] items-center justify-center justify-self-stretch relative row-[1/span_2] self-start shrink-0" data-node-id="162:1089">
+            <div className="col-2 content-stretch flex gap-[21px] items-center justify-center justify-self-start relative row-1 self-start shrink-0" data-node-id="162:1089">
               <div className="content-stretch flex flex-col gap-[33px] items-start relative shrink-0 w-[24px]" data-node-id="162:1090">
                 <div className="relative shrink-0 size-[24px]" data-node-id="162:1091" data-name="Frame">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame1} />
@@ -602,7 +602,7 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
                 </p>
               </div>
             </div>
-            <div className="col-3 content-stretch flex gap-[18px] items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="162:1118">
+            <div className="col-3 content-stretch flex gap-[18px] items-center justify-self-start relative row-1 self-start shrink-0" data-node-id="162:1118">
               <div className="content-stretch flex flex-col gap-[33px] items-start justify-end relative shrink-0 w-[24px]" data-node-id="162:1119">
                 <div className="relative shrink-0 size-[24px]" data-node-id="162:1120" data-name="Frame">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} />
@@ -636,12 +636,12 @@ export function Component10({ className, property1 = "Default" }: Component10Pro
                 </p>
               </div>
             </div>
-            <div className="col-[1/span_3] justify-self-stretch relative row-3 self-stretch shrink-0" data-node-id="162:1142">
+            <div className="col-[1/span_3] justify-self-stretch relative row-2 self-stretch shrink-0" data-node-id="162:1142">
               <div className="absolute inset-[-2px_0_0_0]">
                 <img alt="" className="block max-w-none size-full" src={imgLine19} />
               </div>
             </div>
-            <div className="[word-break:break-word] col-1 content-stretch flex font-dm font-normal items-center justify-between leading-[normal] relative row-4 self-start shrink-0 text-[#53615d] text-[20px] w-[1285px] whitespace-nowrap" data-node-id="162:1143">
+            <div className="[word-break:break-word] col-1 content-stretch flex font-dm font-normal items-center justify-between leading-[normal] relative row-3 self-start shrink-0 text-[#53615d] text-[20px] w-[1285px] whitespace-nowrap" data-node-id="162:1143">
               <p className="relative shrink-0" data-node-id="162:1144" style={{ fontVariationSettings: '"opsz" 14' }}>
                 SIGNATURE SUITE / 58 M²
               </p>

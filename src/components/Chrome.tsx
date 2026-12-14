@@ -48,7 +48,7 @@ export function InnerNav({ active, onBook }: { active?: "about"; onBook?: () => 
         <Arrow src={A("3e6f9c25dcd79d92.svg")} box="h-[16px] left-[207px] top-[7px] w-[12px]" rot="rotate-[-53.13deg]" w="w-[20px]" inset="inset-[-5.52px_-3.75%]" />
         <HLine src={A("0f0cfd92e2dfd2fc.svg")} cls="left-[1px] top-[35px] w-[191px]" />
       </Link>
-      <div className="absolute h-0 left-0 top-[141px] w-[1440px]">
+      <div className="absolute h-0 left-0 top-[141px] w-[1440px] bleed">
         <div className="absolute inset-[-13px_-1.04%_-19px_-1.04%]"><img alt="" className="block max-w-none size-full" src={A("3bfbd3eb1a1f27d5.svg")} /></div>
       </div>
     </>
@@ -64,7 +64,7 @@ export function Footer({ top, onBook, logoTop = 46 }: { top: number; onBook?: ()
   const hov = "cursor-pointer hover:opacity-70 transition-opacity";
   return (
     <footer>
-      <div className="absolute bg-[#1d2524] h-[400px] left-0 w-[1440px]" style={y(0)} />
+      <div className="absolute bg-[#1d2524] h-[400px] left-0 w-[1440px] bleed" style={y(0)} />
       <a href={href("/")} onClick={go("/")} aria-label="STILL. home" className={`absolute block h-[90.428px] left-[80px] w-[182.001px] ${hov}`} style={y(logoTop)}>
         <div className="absolute inset-[-3.86%_0_0_0]"><img alt="STILL." className="block max-w-none size-full" src={A("5b29d7e588b85de3.svg")} /></div>
       </a>

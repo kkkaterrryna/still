@@ -86,15 +86,26 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
 }
 
 /* ---------- scale: the 1440 frame fills the viewport width ---------- */
-export function useScale() {
-  const [k, setK] = useState(() => (typeof window === "undefined" ? 1 : window.innerWidth / 1440));
+/* The design scales with the window up to a 1920px-wide layout; on bigger monitors it stays at that
+   size, sits in the centre and the full-width bands / hero / footer stretch to the screen edges. */
+export const KMAX = 1920 / 1440;
+const measure = () => {
+  const w = typeof window === "undefined" ? 1440 : document.documentElement.clientWidth || window.innerWidth;
+  const k = Math.min(w / 1440, KMAX);
+  return { k, g: Math.max(0, (w / k - 1440) / 2) };
+};
+export function useLayout() {
+  const [s, setS] = useState(measure);
   useEffect(() => {
-    const on = () => setK(document.documentElement.clientWidth / 1440);
+    const on = () => setS(measure());
     on();
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
-  return k;
+  return s;
+}
+export function useScale() {
+  return useLayout().k;
 }
 
 export const scrollToDesignY = (y: number, k: number) =>
@@ -118,7 +129,7 @@ export function Artboard({
   onFn?: (key: string) => void;
   extra?: Record<string, Act>;
 }) {
-  const k = useScale();
+  const { k, g } = useLayout();
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { open, close } = useOverlay();
@@ -185,7 +196,7 @@ export function Artboard({
 
   return (
     <div className="w-full overflow-hidden">
-      <div ref={ref} className="artboard fade-in" style={{ height, ["--k" as string]: k }} onClick={onClick} onKeyDown={onKey}>
+      <div ref={ref} className="artboard fade-in" style={{ height, ["--k" as string]: k, ["--g" as string]: `${g}px` }} onClick={onClick} onKeyDown={onKey}>
         {children}
       </div>
     </div>
