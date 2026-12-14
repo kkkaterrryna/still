@@ -86,9 +86,9 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
 }
 
 /* ---------- scale: the 1440 frame fills the viewport width ---------- */
-/* The design scales with the window up to a 1920px-wide layout; on bigger monitors it stays at that
-   size, sits in the centre and the full-width bands / hero / footer stretch to the screen edges. */
-export const KMAX = 1920 / 1440;
+/* Below 1440px the 1440px design scales down to fit. On wider screens it is never enlarged: it stays
+   at its designed size, sits in the centre, and the full-width bands / hero / footer reach the screen edges. */
+export const KMAX = 1;
 const measure = () => {
   const w = typeof window === "undefined" ? 1440 : document.documentElement.clientWidth || window.innerWidth;
   const k = Math.min(w / 1440, KMAX);
