@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans/opsz.css";
+@import "@fontsource-variable/dm-sans/opsz-italic.css";
+@import "@fontsource-variable/manrope/index.css";
+
+@theme {
+  --font-dm: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --font-manrope: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --color-chalk: #f7f7f4;
+  --color-mist: #e7e9e5;
+  --color-stone: #cbd0cb;
+  --color-slate: #53615d;
+  --color-pine: #344d46;
+  --color-charcoal: #1d2524;
+}
+
+:root { --charcoal: #1d2524; }
+/* Figma renders DM Sans at optical size 14 everywhere */
+.font-dm { font-variation-settings: "opsz" 14; }
+html, body { margin: 0; background: #f7f7f4; }
+body { font-family: var(--font-dm); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+img { user-select: none; -webkit-user-drag: none; }
+
+/* Artboard: the 1440px Figma frame scaled to the viewport width */
+.artboard { position: relative; width: 1440px; zoom: var(--k, 1); }
+
+/* interactive affordances */
+.artboard [data-act] { cursor: pointer; }
+.artboard a[data-act], .artboard button[data-act] { transition: opacity .25s ease; }
+.artboard a[data-act]:hover, .artboard button[data-act]:hover,
+.artboard [data-act]:hover > * { opacity: .72; }
+@layer base { .artboard button { font: inherit; color: inherit; text-align: inherit; } }
+.artboard :focus-visible { outline: 2px solid #344d46; outline-offset: 4px; }
+
+/* overlays */
+.overlay-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(29,37,36,.55); backdrop-filter: blur(2px); animation: fade .25s ease; }
+.overlay-card { width: 640px; height: 520px; zoom: var(--ko, 1); animation: rise .3s cubic-bezier(.2,.7,.2,1); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+@keyframes fade { from { opacity: 0 } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) } }
+
+.fade-in { animation: fade .35s ease; }
+
+@layer base { input.field, textarea.field { background: transparent; border: 0; outline: none; padding: 0; margin: 0; width: 100%; font: inherit; color: #1d2524; }
+input.field::placeholder, textarea.field::placeholder { color: #53615d; opacity: 1; }
+textarea.field { resize: none; } }
+
+/* Component 10 is a 4288px-tall frame in Figma; let clicks reach the sections it overlaps */
+.c10 { pointer-events: none; }
+.c10 * { pointer-events: auto; }
