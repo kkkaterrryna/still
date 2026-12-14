@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="WifiMedium">
+<g id="Vector">
+</g>
+<path id="Vector_2" d="M9.375 15.9773C10.7035 14.7084 12.4699 14.0003 14.3071 14.0003C16.1442 14.0003 17.9107 14.7084 19.2391 15.9773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#53615D"/>
+<path id="Vector_3" d="M4.875 10.0791C7.46949 7.54418 10.9528 6.125 14.58 6.125C18.2073 6.125 21.6906 7.54418 24.2851 10.0791" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#53615D"/>
+<g id="Vector_4">
+<use xlink:href="#stroke0_0_102" fill="#53615D"/>
+<mask id="stroke1_0_102" fill="white">
+<use xlink:href="#stroke0_0_102"/>
+</mask>
+<path d="M16.125 20.75C16.125 21.682 15.3695 22.4375 14.4375 22.4375C13.5055 22.4375 12.75 21.682 12.75 20.75C12.75 19.818 13.5055 19.0625 14.4375 19.0625C15.3695 19.0625 16.125 19.818 16.125 20.75Z" stroke-width="0.25" stroke="#53615D" mask="url(#stroke1_0_102)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_102" d="M14.4375 22.4375C15.3695 22.4375 16.125 21.682 16.125 20.75C16.125 19.818 15.3695 19.0625 14.4375 19.0625C13.5055 19.0625 12.75 19.818 12.75 20.75C12.75 21.682 13.5055 22.4375 14.4375 22.4375Z"/>
+</defs>
+</svg>
